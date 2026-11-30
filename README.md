@@ -25,9 +25,8 @@ See the full flow at [capture.fun/how-it-works.html](https://capture.fun/how-it-
 ## Screenshots
 
 <p align="center">
-
-  <img src="images/screenshots/02-judge-interior.jpg" alt="Review: interior scene" width="18%"/>
-
+  <img src="images/screenshots/01-review-mountains.jpg" alt="Review: A/B preference on a mountains scene" width="18%"/>
+  <img src="images/screenshots/02-review-interior.jpg" alt="Review: interior scene" width="18%"/>
   <img src="images/screenshots/04-calibrate-standing.jpg" alt="Calibrate: standing by your answer" width="18%"/>
   <img src="images/screenshots/05-balances.jpg" alt="Balances: earnings and level ladder" width="18%"/>
 </p>
@@ -185,6 +184,7 @@ Backend 212 passed / 10 skipped · Rust 15 · Android 67.
 
 ## Links
 
+- [Download the app](https://github.com/chunli0x/capture_public/releases/latest): latest Android build (test tokens on devnet)
 - [capture.fun](https://capture.fun): live product site
 - [Safety benchmark](safety.md): content-safety classifier before/after (in this repo)
 - [Terms](https://capture.fun/terms.html) · [Privacy](https://capture.fun/privacy.html)
