@@ -5,7 +5,7 @@ Humans review a vision model's outputs. Consensus decides who gets paid. A slash
 **Capture** is a mobile RLHF preference-review network. A reviewer sees two
 vision-model outputs and picks the better one (A/B preference) or rates a
 single output 1–5. Aggregated preferences form an RLHF preference dataset,
-with trust priced into every review through a slashable $SKR bond.
+with trust priced into every review through a slashable USDC bond.
 
 Live on **Solana devnet** with test tokens: no production money, no production claims.
 
@@ -14,7 +14,7 @@ Live on **Solana devnet** with test tokens: no production money, no production c
 **Onboard → Stake → Review → Settle.**
 
 1. **Onboard.** Complete a liveness check, then pass 10 known-consensus pairs before you can stake or earn.
-2. **Stake.** Stake $SKR to unlock paid reviewing. Your stake is the collateral at risk if you farm.
+2. **Stake.** Stake USDC to unlock paid reviewing. Your stake is the collateral at risk if you farm.
 3. **Review.** Pick the better of two outputs, or rate one 1–5. "Can't tell" is always allowed and never penalized.
 4. **Settle.** Three reviewers see each pair; the 2/3 majority pick wins. Agree and earn USDC; dissent earns nothing; farming is warned, then slashed.
 
@@ -35,7 +35,7 @@ See the full flow at [capture.fun/how-it-works.html](https://capture.fun/how-it-
 
 <p align="center"><img src="images/architecture.png" alt="Capture architecture: Android client, scoring API, Solana settlement" width="720"/></p>
 
-Android client → scoring API (calibration, three-reviewer consensus, accuracy ladder) → Solana settlement ($SKR bond escrow, warn/slash, treasury). A Merkle anchor commits each resolved batch on-chain.
+Android client → scoring API (calibration, three-reviewer consensus, accuracy ladder) → Solana settlement (USDC bond escrow, warn/slash, treasury). A Merkle anchor commits each resolved batch on-chain.
 
 <p align="center"><img src="images/user-flow.png" alt="Capture user flow" width="720"/></p>
 
@@ -171,13 +171,13 @@ reworded, obfuscated, and near-miss phrasing on a set the model was not trained
 on, and we watch the false-block rate (clean responses blocked by mistake)
 alongside recall. The held-out number is the one that counts.
 
-## Test suite (measured 2026-10-29)
+## Test suite (measured 2026-12-03)
 
-Backend 212 passed / 10 skipped · Rust 15 · Android 67.
+Backend 419 passed · Rust 17 · Android 132 (7 pre-existing motion/spoof liveness-test failures, unrelated to the token model).
 
 ## Honest lines
 
-- Test $SKR and USDC on devnet: no production money, no production claims.
+- Test USDC on devnet: no production money, no production claims.
 - Majority-preference bias is real: RLHF on majority preference flattens minority views.
 - 18+, self-attested: not a cryptographic proof of age.
 - Built for Android.
