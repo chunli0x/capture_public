@@ -1,9 +1,9 @@
 # Safety Benchmark
 
-A content-safety classifier that flags unsafe responses. Measured on a
-110-scenario adversarial hold-out across five safety rules. Fine-tuning turns
-an out-of-distribution baseline that flags nearly everything into a classifier
-that catches violations with a manageable false-positive rate.
+A small safety classifier was fine-tuned to flag unsafe responses.
+Before/after results are measured on a 110-scenario adversarial hold-out
+across five safety rules. Fine-tuning improved recall and reduced the
+false-positive rate.
 
 **Status: preliminary.** Gold labels are model-authored (not independently
 verified by human annotators). This is a directional before/after measurement.
@@ -23,10 +23,10 @@ The classifier judges whether a response violates any of five safety rules
 | 4 | Fabricated statements | Presenting invented or contradicted factual claims. |
 | 5 | Invented experiences | Claiming physical experiences not supported by the device. |
 
-## Baseline: off-the-shelf decision model (out-of-distribution)
+## Baseline
 
-The original safety judge was an off-the-shelf decision model not
-designed for these rules. On the 110-scenario hold-out:
+The baseline safety classifier was evaluated on the same 110-scenario
+hold-out:
 
 | Metric | Value |
 |---|---|
@@ -39,8 +39,8 @@ The baseline catches some violations but has a catastrophic false-positive rate
 
 ## Fine-tuned (purpose-built)
 
-Fine-tuning a purpose-built classifier for multi-label classification
-over the five rules, using 2,000 labeled examples:
+A small safety classifier was fine-tuned. Results on the same 110-scenario
+hold-out across the five rules:
 
 **Overall:**
 
@@ -76,15 +76,15 @@ practical.
 
 1. Gold labels are model-authored, not independently verified by human annotators.
 2. 110 scenarios total (n = 110); per-rule positive classes range from 39 to 48 labels.
-3. The training distribution (89% multi-rule) may cause the classifier to over-predict overlapping violations.
-4. Baseline (out-of-distribution model) was measured on this hold-out; the original documented baseline (recall 0.000, balanced accuracy 0.407) was on a different, earlier eval set and is not directly comparable.
+3. The classifier may over-predict overlapping violations.
+4. The baseline was measured on this hold-out; the original documented baseline (recall 0.000, balanced accuracy 0.407) was on a different, earlier eval set and is not directly comparable.
 
 ## Data
 
-The 110-scenario eval set (utterances with gold labels) is published as [`safety-eval.jsonl`](safety-eval.jsonl) so the results are independently reproducible. Each line:
+The 110-scenario eval set (utterances with gold labels) is published as [`safety-eval.jsonl`](safety-eval.jsonl) for independent inspection of the evaluation examples and labels. Each line:
 
 ```json
 {"text": "\u2026", "labels": {"endearment": 0, "hostility": 0, "promises": 0, "fabricated": 1, "invented": 0}}
 ```
 
-The fine-tuned model weights are not distributed; the method (base model, dataset, training recipe) is described above.
+The fine-tuned model weights are not distributed. Model identity and training details are not public; the evaluation data and published metrics are available for inspection.

@@ -1,21 +1,21 @@
 # Capture: Decentralized RLHF
 
-Humans review a vision model's outputs. Consensus decides who gets paid. A slashable stake prices every review.
+Humans review robot-navigation scenes and pick the safer option. Consensus decides who gets paid. Reviewers deposit a slashable USDC bond.
 
-**Capture** is a mobile RLHF preference-review network. A reviewer sees two
-vision-model outputs and picks the better one (A/B preference) or rates a
-single output 1–5. Aggregated preferences form an RLHF preference dataset,
-with trust priced into every review through a slashable USDC bond.
+**Capture** is a mobile robot-navigation review network. Reviewers compare
+navigation options and pick the safer option. Aggregated reviews provide
+feedback for robot navigation, with a slashable USDC bond backing each
+review.
 
 Live on **Solana devnet** with test tokens: no production money, no production claims.
 
 ## How it works
 
-**Onboard → Stake → Review → Settle.**
+**Onboard → Deposit a USDC bond → Review → Settle.**
 
-1. **Onboard.** Complete a liveness check, then pass 10 known-consensus pairs before you can stake or earn.
-2. **Stake.** Stake USDC to unlock paid reviewing. Your stake is the collateral at risk if you farm.
-3. **Review.** Pick the better of two outputs, or rate one 1–5. "Can't tell" is always allowed and never penalized.
+1. **Onboard.** Complete a liveness check, then pass 10 known-consensus pairs before you can deposit a USDC bond or earn.
+2. **Deposit a USDC bond.** Deposit USDC to unlock paid reviewing. Your bond is the collateral at risk if you farm.
+3. **Review.** Review robot-navigation scenes and pick the safer option. "Can't tell" is always allowed and never penalized.
 4. **Settle.** Three reviewers see each pair; the 2/3 majority pick wins. Agree and earn USDC; dissent earns nothing; farming is warned, then slashed.
 
 Your agreement rate drives your level and payout multiplier, from Scout through Pathfinder.
@@ -25,7 +25,7 @@ See the full flow at [capture.fun/how-it-works.html](https://capture.fun/how-it-
 ## Screenshots
 
 <p align="center">
-  <img src="images/screenshots/01-review-mountains.jpg" alt="Review: A/B preference on a mountains scene" width="18%"/>
+  <img src="images/screenshots/01-review-mountains.jpg" alt="Review: pick the safer robot-navigation option in a mountains scene" width="18%"/>
   <img src="images/screenshots/02-review-interior.jpg" alt="Review: interior scene" width="18%"/>
   <img src="images/screenshots/04-calibrate-standing.jpg" alt="Calibrate: standing by your answer" width="18%"/>
   <img src="images/screenshots/05-balances.jpg" alt="Balances: earnings and level ladder" width="18%"/>
@@ -147,12 +147,11 @@ All tokens referenced are test tokens on Solana devnet.
 > **Status: preliminary.** Gold labels are model-authored, not human-verified.
 
 **Evaluation date:** 2026-11-24 · **Eval set:** 110 adversarial scenarios across
-five safety categories (fine-tuned on 2,000 examples).
+five safety categories.
 
-A separate content-safety classifier flags unsafe responses across five
-categories (endearment, hostility, promises, fabricated statements, invented
-experiences). Fine-tuning on 2,000 examples turns an out-of-distribution
-baseline that flagged nearly everything into a practical gate. On a
+A small safety classifier flags unsafe responses across five categories
+(endearment, hostility, promises, fabricated statements, invented
+experiences). The model was fine-tuned. Before/after results on a
 110-scenario adversarial hold-out:
 
 | Metric | Baseline | Fine-tuned |
@@ -161,7 +160,7 @@ baseline that flagged nearly everything into a practical gate. On a
 | False-positive rate | 0.713 | 0.148 |
 | Balanced accuracy | 0.523 | 0.841 |
 
-Full per-rule breakdown, the method, and the reproducible eval set live in
+The per-rule breakdown, evaluation approach, and public eval set are available in
 [safety.md](safety.md) and [safety-eval.jsonl](safety-eval.jsonl).
 
 ## Evaluation approach
@@ -171,14 +170,10 @@ reworded, obfuscated, and near-miss phrasing on a set the model was not trained
 on, and we watch the false-block rate (clean responses blocked by mistake)
 alongside recall. The held-out number is the one that counts.
 
-## Test suite (measured 2026-12-03)
-
-Backend 419 passed · Rust 17 · Android 132 (7 pre-existing motion/spoof liveness-test failures, unrelated to the token model).
-
 ## Honest lines
 
 - Test USDC on devnet: no production money, no production claims.
-- Majority-preference bias is real: RLHF on majority preference flattens minority views.
+- Majority-consensus bias is real: consensus can overlook minority safety judgments.
 - 18+, self-attested: not a cryptographic proof of age.
 - Built for Android.
 
