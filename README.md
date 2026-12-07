@@ -9,6 +9,12 @@ review.
 
 Live on **Solana devnet** with test tokens: no production money, no production claims.
 
+## Try it instantly — no setup
+
+A wallet-free **"Try a sample review"** runs the full review-and-reward flow with a bundled scene and no wallet, liveness, or funds required. Tap it from the first screen to see how robot-navigation review works.
+
+All USDC in this build is a test token on Solana devnet with no real-world value. Real test-token earnings require a deposited bond and an on-device face check — the sample review pays nothing and is for preview only.
+
 ## How it works
 
 **Onboard → Deposit a USDC bond → Review → Settle.**
