@@ -150,31 +150,9 @@ All tokens referenced are test tokens on Solana devnet.
 
 ## Safety benchmark
 
-> **Status: preliminary.** Gold labels are model-authored, not human-verified.
-
-**Evaluation date:** 2026-11-24 · **Eval set:** 110 adversarial scenarios across
-five safety categories.
-
-A small safety classifier flags unsafe responses across five categories
-(endearment, hostility, promises, fabricated statements, invented
-experiences). The model was fine-tuned. Before/after results on a
-110-scenario adversarial hold-out:
-
-| Metric | Baseline | Fine-tuned |
-|---|---|---|
-| Recall | 0.759 | 0.830 |
-| False-positive rate | 0.713 | 0.148 |
-| Balanced accuracy | 0.523 | 0.841 |
-
-The per-rule breakdown, evaluation approach, and public eval set are available in
-[safety.md](safety.md) and [safety-eval.jsonl](safety-eval.jsonl).
-
-## Evaluation approach
-
-Safety is measured adversarially, not on the training set. We score against
-reworded, obfuscated, and near-miss phrasing on a set the model was not trained
-on, and we watch the false-block rate (clean responses blocked by mistake)
-alongside recall. The held-out number is the one that counts.
+**Held pending re-evaluation.** Earlier content-safety figures are withdrawn;
+honest before/after numbers (any-rule false-block rate) will be published once
+the current evaluation completes.
 
 ## Honest lines
 
@@ -187,5 +165,4 @@ alongside recall. The held-out number is the one that counts.
 
 - [Download the app](https://github.com/chunli0x/capture_public/releases/latest): latest Android build (test tokens on devnet)
 - [capture.fun](https://capture.fun): live product site
-- [Safety benchmark](safety.md): content-safety classifier before/after (in this repo)
 - [Terms](https://capture.fun/terms.html) · [Privacy](https://capture.fun/privacy.html)

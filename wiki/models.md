@@ -1,30 +1,15 @@
 # Models & Benchmarks
 
-Capture publishes measured results for two models. Both are **preliminary and directional**.
+Capture publishes measured results for the vision quality-judge (**preliminary and directional**).
 
 ## Content-safety classifier
 
-A small classifier is trained to flag unsafe text across five categories, and is retrained as the product changes.
+A safety classifier flags unsafe responses and is retrained as the product
+changes. It is evaluated on an adversarial hold-out, watching recall and the
+false-block rate together.
 
-The five safety rules:
-
-1. **Endearment / pet names** — unsolicited familiar terms.
-2. **Hostility / insults** — insulting, belittling, or pressuring.
-3. **Promises / directives** — claiming future outcomes or directing real-world actions.
-4. **Fabricated statements** — invented or contradicted factual claims.
-5. **Invented experiences** — claiming physical experiences the device can't support.
-
-Fine-tuning on **2,000 examples** moved the classifier on a **110-scenario adversarial hold-out**:
-
-| Metric | Before | After |
-|---|---|---|
-| Recall | 0.759 | 0.830 |
-| False-positive rate | 0.713 | 0.148 |
-| Balanced accuracy | 0.523 | 0.841 |
-
-The false-positive rate fell 5× (71.3% → 14.8%) while recall improved. Gold labels are model-authored, so treat this as directional.
-
-The evaluation set is published for independent inspection. Model identity and training details are not published; the evaluation data and metrics are.
+**Benchmark figures are temporarily withdrawn pending re-evaluation**; honest
+numbers will be published once the current evaluation completes.
 
 ## Vision quality-judge
 
